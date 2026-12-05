@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.vercel/
+coverage/
+.env*
+!.env.example
+.npmrc
+*.log
+*.pem
+*.key
+*.p12
+*.zip
+credentials*.json
+*service-account*.json
+.DS_Store
