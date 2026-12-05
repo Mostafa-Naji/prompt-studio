@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #07060d;
+}
+
+body {
+  font-family: "Manrope", -apple-system, "Segoe UI", sans-serif;
+  color: #f2f0f8;
+  isolation: isolate;
+}
+
+body[dir="rtl"] {
+  font-family: "Tajawal", "Manrope", "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: "Sora", "Manrope", sans-serif;
+}
+
+body[dir="rtl"] .font-display {
+  font-family: "Tajawal", "Sora", sans-serif;
+}
+
+/* Ambient background: soft aurora glows behind a faint grid, fixed so it
+   doesn't repaint on scroll. Kept subtle and cheap (no blur filters on
+   large moving areas) to preserve performance. */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #07060d;
+}
+
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+
+.aurora-bg::before {
+  top: -20%;
+  inset-inline-start: -10%;
+  background: radial-gradient(circle, #6d28d9, transparent 65%);
+}
+
+.aurora-bg::after {
+  bottom: -25%;
+  inset-inline-end: -15%;
+  background: radial-gradient(circle, #1d4ed8, transparent 65%);
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+}
+
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-input:focus-within {
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #c4b5fd, #93c5fd 55%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1 55%, #3b82f6);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 0 45px -8px rgba(139, 92, 246, 0.6);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(240, 238, 250, 0.55) 25%,
+    rgba(240, 238, 250, 1) 50%,
+    rgba(240, 238, 250, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Visible keyboard focus everywhere, regardless of the element's own styles */
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+/* Custom scrollbar for history / result panels */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
